@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>最伟大的查询系统网页版</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background-color: #f1f2f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 80%;
+            max-width: 600px;
+        }
+        h1 {
+            font-family: "SimSun", "宋体", serif;
+            font-size: 32px;
+            color: #2f3542;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #747d8c;
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+        }
+        button {
+            padding: 15px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.2s;
+            flex: 1;
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        #btn-gay { background-color: #FF6348; }
+        #btn-asshole { background-color: #1E90FF; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            width: 320px;
+        }
+        #flash-name {
+            font-size: 42px;
+            font-weight: bold;
+            margin: 20px 0;
+            min-height: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>欢迎进入查询系统</h1>
+        <div class="subtitle">这里可以查询【谁是GAY】和【谁是屁眼】</div>
+        
+        <div class="btn-group">
+            <button id="btn-gay" onclick="startQuery('gay')">点我查询谁是GAY</button>
+            <button id="btn-asshole" onclick="startQuery('asshole')">点我查询谁是屁眼</button>
+        </div>
+    </div>
+
+    <div id="queryModal" class="modal">
+        <div class="modal-content">
+            <div id="modal-tip" style="font-size: 14px; color: #747d8c;">量子力学深度检测中...</div>
+            <div id="flash-name">准备...</div>
+        </div>
+    </div>
+
+    <script>
+        // 🎯 已完美同步你最新的黑幕名单（包含 10倍陈煦程 与 8倍周基坤）
+        const userList = [
+            "蔡俊熙", "叶文勋", "刘钦举", "刘学沂", "庞明", 
+            "郭旭", "彭建国", "张启源", "唐逸轩", "张荣阳", 
+            "张子潇", "杨广辉", "杨阳", "陈泽涛", "孙钦宇", 
+            "蒙烨昌", "陈正源", "陈煦程", "陈永钿", "王开来", 
+            "范笑川", "周基坤", "余承庭", "颜翼深", "刘启轩", 
+            "岳思瀚", "高晨羽", "杨淏哲", "吴启轩", "陈煦程",
+            "陈煦程", "陈煦程", "陈煦程", "陈煦程", "陈煦程",
+            "陈煦程", "陈煦程", "陈煦程", "周基坤", "周基坤",
+            "周基坤", "周基坤", "周基坤", "周基坤", "周基坤"
+        ];
+
+        function startQuery(type) {
+            const modal = document.getElementById('queryModal');
+            const flashText = document.getElementById('flash-name');
+            const modalTip = document.getElementById('modal-tip');
+            
+            modal.style.display = 'flex';
+            
+            if(type === 'gay') {
+                modalTip.innerText = "正在检测谁是GAY...";
+                flashText.style.color = '#FF6348';
+            } else {
+                modalTip.innerText = "正在检测谁是屁眼...";
+                flashText.style.color = '#1E90FF';
+            }
+
+            let count = 0;
+            const interval = setInterval(() => {
+                if (count < 15) {
+                    const randomPerson = userList[Math.floor(Math.random() * userList.length)];
+                    flashText.innerText = randomPerson;
+                    count++;
+                } else {
+                    clearInterval(interval);
+                    
+                    const luckyGuy = userList[Math.floor(Math.random() * userList.length)];
+                    flashText.innerText = luckyGuy;
+                    flashText.style.color = '#D32F2F'; // 定格变红
+                    
+                    setTimeout(() => {
+                        if(type === 'gay') {
+                            alert(`检测完毕\n\n经过深度检测\n【${luckyGuy}】是 Gay！`);
+                        } else {
+                            alert(`检测完毕\n\n经过深度检测\n【${luckyGuy}】是屁眼！`);
+                        }
+                        modal.style.display = 'none';
+                    }, 300);
+                }
+            }, 80);
+        }
+    </script>
+</body>
+</html>
